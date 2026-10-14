@@ -61,6 +61,20 @@
 
   const imgBase = window.location.pathname.includes('/pages/') ? '../assets/img/' : 'assets/img/';
 
+  // Un favorito guarda solo nombre, marca, precio e imagen: si el producto quedó sin stock se consulta
+  // el catálogo actual (los catálogos están cargados en todas las páginas). Si hay varias fichas con el
+  // mismo nombre y marca, solo cuenta como sin stock cuando todas lo están.
+  function sinStock(item) {
+    const fichas = [];
+    Object.values(window.SEARCH_ARABES || {}).concat(Object.values(window.SEARCH_DISENADOR || {})).forEach(m => {
+      if (m.nombre === item.marca) (m.productos || []).forEach(p => { if (p.nombre === item.nombre) fichas.push(p); });
+    });
+    (window.SEARCH_DECANTS || []).forEach(p => {
+      if (p.nombre === item.nombre && (p.marca || '') === (item.marca || '')) fichas.push(p);
+    });
+    return fichas.length > 0 && fichas.every(p => p.sinStock);
+  }
+
   function renderDrawer() {
     const list = document.getElementById('fav-items');
     if (!list) return;
@@ -74,7 +88,9 @@
       return;
     }
 
-    list.innerHTML = items.map((item, i) => `
+    list.innerHTML = items.map((item, i) => {
+      const agotado = sinStock(item);
+      return `
       <div class="fav-item">
         <div class="fav-item__img">
           ${item.imagen
@@ -84,15 +100,18 @@
         <div class="fav-item__info">
           <p class="fav-item__marca">${esc(item.marca)}</p>
           <p class="fav-item__nombre" title="${esc(item.nombre)}">${esc(item.nombre)}</p>
-          ${item.precio
-            ? `<p class="fav-item__precio">${esc(item.precio)}</p>`
-            : `<p class="fav-item__precio fav-item__precio--consultar">A consultar</p>`}
+          ${agotado
+            ? `<p class="fav-item__precio fav-item__precio--consultar">Sin stock</p>`
+            : item.precio
+              ? `<p class="fav-item__precio">${esc(item.precio)}</p>`
+              : `<p class="fav-item__precio fav-item__precio--consultar">A consultar</p>`}
         </div>
         <div class="fav-item__actions">
           <button class="fav-item__agregar btn-agregar"
             data-nombre="${esc(item.nombre)}"
             data-marca="${esc(item.marca)}"
             data-precio="${esc(item.precio || '')}"
+            ${agotado ? 'disabled' : ''}
             aria-label="Agregar al carrito">
             <i class="bi bi-bag-plus"></i>
           </button>
@@ -100,7 +119,8 @@
             <i class="bi bi-x"></i>
           </button>
         </div>
-      </div>`).join('');
+      </div>`;
+    }).join('');
 
     // Imagen que no existe: se reemplaza por el ícono de bolsa en vez del ícono de imagen rota.
     list.querySelectorAll('.fav-item__img img').forEach(img => {

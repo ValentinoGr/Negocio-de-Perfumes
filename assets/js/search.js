@@ -38,20 +38,20 @@
     if (window.SEARCH_ARABES) {
       Object.values(window.SEARCH_ARABES).forEach(marca => {
         (marca.productos || []).forEach(p => {
-          index.push({ nombre: p.nombre, marca: marca.nombre, precio: p.precio || null, imagen: p.imagen || null, seccion: 'arabes', label: 'Árabes' });
+          index.push({ nombre: p.nombre, marca: marca.nombre, precio: p.precio || null, sinStock: !!p.sinStock, imagen: p.imagen || null, seccion: 'arabes', label: 'Árabes' });
         });
       });
     }
     if (window.SEARCH_DISENADOR) {
       Object.values(window.SEARCH_DISENADOR).forEach(marca => {
         (marca.productos || []).forEach(p => {
-          index.push({ nombre: p.nombre, marca: marca.nombre, precio: p.precio || null, imagen: p.imagen || null, seccion: 'disenador', label: 'Diseñador' });
+          index.push({ nombre: p.nombre, marca: marca.nombre, precio: p.precio || null, sinStock: !!p.sinStock, imagen: p.imagen || null, seccion: 'disenador', label: 'Diseñador' });
         });
       });
     }
     if (window.SEARCH_DECANTS) {
       window.SEARCH_DECANTS.forEach(p => {
-        index.push({ nombre: p.nombre, marca: 'Decant', precio: p.precio || null, imagen: p.imagen || null, seccion: 'decants', label: 'Decants' });
+        index.push({ nombre: p.nombre, marca: 'Decant', precio: p.precio || null, sinStock: !!p.sinStock, imagen: p.imagen || null, seccion: 'decants', label: 'Decants' });
       });
     }
   }
@@ -75,9 +75,11 @@
       const imgHtml = p.imagen
         ? `<img src="${imgBase}${encodeURIComponent(p.imagen)}" alt="${esc(p.nombre)}" loading="lazy">`
         : `<i class="bi bi-bag"></i>`;
-      const precioHtml = p.precio
-        ? `<span class="gsearch__item-precio">${esc(p.precio)}</span>`
-        : `<span class="gsearch__item-precio gsearch__item-precio--consultar">A consultar</span>`;
+      const precioHtml = p.sinStock
+        ? `<span class="gsearch__item-precio gsearch__item-precio--consultar">Sin stock</span>`
+        : p.precio
+          ? `<span class="gsearch__item-precio">${esc(p.precio)}</span>`
+          : `<span class="gsearch__item-precio gsearch__item-precio--consultar">A consultar</span>`;
       return `
         <a class="gsearch__item" href="${pageBase}${p.seccion}.html#${encodeURIComponent(p.nombre)}">
           <div class="gsearch__item-img">${imgHtml}</div>
