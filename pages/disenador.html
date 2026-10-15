@@ -296,7 +296,7 @@
                 const precioNum = precioANumero(p.precio);
                 const productoLd = { "@type": "Product", "name": `${marca.nombre} ${p.nombre}` };
                 if (p.imagen) productoLd.image = `https://essenzasantafe.com/assets/img/${encodeURIComponent(p.imagen)}`;
-                if (precioNum) {
+                if (precioNum && !p.sinStock) {
                     productoLd.offers = {
                         "@type": "Offer",
                         "priceCurrency": "ARS",
@@ -312,7 +312,8 @@
                          data-nombre="${nEsc}"
                          data-marca="${mEsc}"
                          data-precio="${esc(p.precio)}"
-                         data-imagen="${esc(p.imagen)}">
+                         data-imagen="${esc(p.imagen)}"
+                         data-sin-stock="${p.sinStock ? '1' : ''}">
                         <div class="producto-card__img">
                             ${imgHtml}
                             <div class="producto-card__lupa" aria-hidden="true"><i class="bi bi-zoom-in"></i></div>
@@ -321,14 +322,17 @@
                         <div class="producto-card__info">
                             <p class="producto-card__nombre">${nEsc}</p>
                             <div class="producto-card__footer">
-                                ${p.precio
-                                    ? `<p class="producto-card__precio">${esc(p.precio)}</p>`
-                                    : `<p class="producto-card__precio producto-card__precio--consultar">Consultar precio</p>`
+                                ${p.sinStock
+                                    ? `<p class="producto-card__precio producto-card__precio--sin-stock">Sin stock</p>`
+                                    : p.precio
+                                        ? `<p class="producto-card__precio">${esc(p.precio)}</p>`
+                                        : `<p class="producto-card__precio producto-card__precio--consultar">Consultar precio</p>`
                                 }
                                 <button class="btn-agregar"
                                     data-nombre="${nEsc}"
                                     data-marca="${mEsc}"
-                                    data-precio="${esc(p.precio)}">
+                                    data-precio="${esc(p.precio)}"
+                                    ${p.sinStock ? 'disabled' : ''}>
                                     <i class="bi bi-bag-plus"></i>
                                     <span>Agregar</span>
                                 </button>
