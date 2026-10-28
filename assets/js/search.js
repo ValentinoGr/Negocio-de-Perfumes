@@ -49,6 +49,13 @@
         });
       });
     }
+    if (window.SEARCH_CREMAS) {
+      Object.values(window.SEARCH_CREMAS).forEach(seccion => {
+        (seccion.productos || []).forEach(p => {
+          index.push({ nombre: p.nombre, marca: p.marca || '', precio: p.precio || null, sinStock: !!p.sinStock, imagen: p.imagen || null, seccion: 'cremas', pagina: 'cremas-y-body-splash', label: 'Cremas y Splash' });
+        });
+      });
+    }
     if (window.SEARCH_DECANTS) {
       window.SEARCH_DECANTS.forEach(p => {
         index.push({ nombre: p.nombre, marca: 'Decant', precio: p.precio || null, sinStock: !!p.sinStock, imagen: p.imagen || null, seccion: 'decants', label: 'Decants' });
@@ -81,7 +88,7 @@
           ? `<span class="gsearch__item-precio">${esc(p.precio)}</span>`
           : `<span class="gsearch__item-precio gsearch__item-precio--consultar">A consultar</span>`;
       return `
-        <a class="gsearch__item" href="${pageBase}${p.seccion}.html#${encodeURIComponent(p.nombre)}">
+        <a class="gsearch__item" href="${pageBase}${p.pagina || p.seccion}.html#${encodeURIComponent(p.nombre)}">
           <div class="gsearch__item-img">${imgHtml}</div>
           <div class="gsearch__item-info">
             <span class="gsearch__item-marca">${esc(p.marca)}</span>

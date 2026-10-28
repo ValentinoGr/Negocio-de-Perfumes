@@ -190,11 +190,13 @@ html.intro-activa .intro {
   /* tres columnas: las tarjetas de una misma fila entran escalonadas (80 ms) */
   .categoria-card.animate-on-scroll.visible.animate-delay-1 { animation-delay: 0.08s; }
   .categoria-card.animate-on-scroll.visible.animate-delay-2 { animation-delay: 0.16s; }
+  .categoria-card.animate-on-scroll.visible.animate-delay-3 { animation-delay: 0.24s; }
 }
 /* Primer pantallazo (las marca el script de index.html): entran después del hero */
 .categoria-card.animate-on-scroll.visible.entrada-inicial { animation-delay: calc(0.45s + var(--intro-offset, 0s)); }
 .categoria-card.animate-on-scroll.visible.entrada-inicial.animate-delay-1 { animation-delay: calc(0.53s + var(--intro-offset, 0s)); }
 .categoria-card.animate-on-scroll.visible.entrada-inicial.animate-delay-2 { animation-delay: calc(0.61s + var(--intro-offset, 0s)); }
+.categoria-card.animate-on-scroll.visible.entrada-inicial.animate-delay-3 { animation-delay: calc(0.69s + var(--intro-offset, 0s)); }
 
 /* ── Barra de progreso de scroll ──────────────────── */
 #scroll-progress {
@@ -353,6 +355,11 @@ main {
 }
 .cat-deco--gota {
   height: 20px;
+  width: auto;
+  transform: translateY(3px);
+}
+.cat-deco--flor {
+  height: 22px;
   width: auto;
   transform: translateY(3px);
 }
@@ -2231,7 +2238,8 @@ html {
 
 /* ── Decoración hero – Diseñador ──────────────────────────── */
 .hero-botanica,
-.hero-gotas {
+.hero-gotas,
+.hero-flor {
   display: block;
   margin: 0 auto 0.7rem;
   width: clamp(180px, 35vw, 320px);
@@ -3320,6 +3328,11 @@ html {
   color: #7dcba0;
 }
 
+.gsearch__badge--cremas {
+  background: rgba(200, 130, 160, 0.15);
+  color: #dba2b8;
+}
+
 /* Search button in navbar */
 .search-btn {
   background: none;
@@ -3437,7 +3450,7 @@ html {
   .categoria-card.animate-on-scroll.visible,
   .hero__titulo, .hero__subtitulo,
   .page-hero__eyebrow, .page-hero__titulo, .page-hero__subtitulo,
-  .hero-deco-arabes, .hero-gotas, .buscador-wrap,
+  .hero-deco-arabes, .hero-gotas, .hero-flor, .buscador-wrap,
   .dropdown-menu, .col.pf-entrando { animation-name: fadeIn; }
   .col.pf-saliendo { transform: none !important; }
   /* Intro: sin persiana ni desplazamientos; el logo aparece y la pantalla se funde */

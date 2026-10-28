@@ -69,6 +69,9 @@
     Object.values(window.SEARCH_ARABES || {}).concat(Object.values(window.SEARCH_DISENADOR || {})).forEach(m => {
       if (m.nombre === item.marca) (m.productos || []).forEach(p => { if (p.nombre === item.nombre) fichas.push(p); });
     });
+    Object.values(window.SEARCH_CREMAS || {}).forEach(sec => {
+      (sec.productos || []).forEach(p => { if (p.nombre === item.nombre && (p.marca || '') === (item.marca || '')) fichas.push(p); });
+    });
     (window.SEARCH_DECANTS || []).forEach(p => {
       if (p.nombre === item.nombre && (p.marca || '') === (item.marca || '')) fichas.push(p);
     });

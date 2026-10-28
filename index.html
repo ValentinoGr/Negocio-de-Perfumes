@@ -55,7 +55,7 @@
       } catch (e) { /* sin sessionStorage: sin intro */ }
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=32">
+  <link rel="stylesheet" href="assets/css/styles.css?v=34">
   <script>/* Deja que el CSS cargue antes de seguir: sin esto Chrome no detecta la transición entre páginas */</script>
   <!-- Datos estructurados -->
   <script type="application/ld+json">
@@ -148,6 +148,7 @@
                 <li><a class="dropdown-item" href="pages/arabes.html">Árabes</a></li>
                 <li><a class="dropdown-item" href="pages/disenador.html">Diseñador</a></li>
                 <li><a class="dropdown-item" href="pages/decants.html">Decants</a></li>
+                <li><a class="dropdown-item" href="pages/cremas-y-body-splash.html">Cremas y Body Splash</a></li>
               </ul>
             </li>
             <li class="nav-item">
@@ -187,7 +188,7 @@
       <div class="container">
         <div class="row g-4">
 
-          <div class="col-md-4">
+          <div class="col-md-6">
             <a href="pages/arabes.html" class="categoria-card animate-on-scroll">
               <span class="categoria-card__numero">01</span>
               <div class="cat-titulo-wrap">
@@ -200,7 +201,7 @@
             </a>
           </div>
 
-          <div class="col-md-4">
+          <div class="col-md-6">
             <a href="pages/disenador.html" class="categoria-card animate-on-scroll animate-delay-1">
               <span class="categoria-card__numero">02</span>
               <div class="cat-titulo-wrap">
@@ -226,7 +227,7 @@
             </a>
           </div>
 
-          <div class="col-md-4">
+          <div class="col-md-6">
             <a href="pages/decants.html" class="categoria-card animate-on-scroll animate-delay-2">
               <span class="categoria-card__numero">03</span>
               <div class="cat-titulo-wrap">
@@ -239,6 +240,28 @@
               </div>
               <p class="categoria-card__texto">Probá nuevas fragancias sin comprometerte con un frasco completo.
                 Ideal para explorar.</p>
+              <span class="categoria-card__link">Ver colección →</span>
+            </a>
+          </div>
+
+          <div class="col-md-6">
+            <a href="pages/cremas-y-body-splash.html" class="categoria-card animate-on-scroll animate-delay-3">
+              <span class="categoria-card__numero">04</span>
+              <div class="cat-titulo-wrap">
+                <h2 class="categoria-card__titulo">Cremas y Body Splash</h2>
+                <span class="cat-deco" aria-hidden="true">◆ <svg class="cat-deco--flor" viewBox="0 0 24 24" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="12" cy="5.7" rx="2.4" ry="4.4" transform="rotate(0 12 12)" stroke="currentColor" stroke-width="1"/>
+                <ellipse cx="12" cy="5.7" rx="2.4" ry="4.4" transform="rotate(60 12 12)" stroke="currentColor" stroke-width="1"/>
+                <ellipse cx="12" cy="5.7" rx="2.4" ry="4.4" transform="rotate(120 12 12)" stroke="currentColor" stroke-width="1"/>
+                <ellipse cx="12" cy="5.7" rx="2.4" ry="4.4" transform="rotate(180 12 12)" stroke="currentColor" stroke-width="1"/>
+                <ellipse cx="12" cy="5.7" rx="2.4" ry="4.4" transform="rotate(240 12 12)" stroke="currentColor" stroke-width="1"/>
+                <ellipse cx="12" cy="5.7" rx="2.4" ry="4.4" transform="rotate(300 12 12)" stroke="currentColor" stroke-width="1"/>
+                    <circle cx="12" cy="12" r="1.1" fill="currentColor"/>
+                  </svg></span>
+              </div>
+              <p class="categoria-card__texto">Cuidado corporal y fragancias suaves para perfumar tu día. Victoria Secret
+                y más marcas.</p>
               <span class="categoria-card__link">Ver colección →</span>
             </a>
           </div>
@@ -317,9 +340,10 @@
   <script src="assets/js/products.js?v=3"></script>
   <script src="assets/js/products-disenador.js?v=3"></script>
   <script src="assets/js/products-decants.js?v=2"></script>
+  <script src="assets/js/products-cremas.js?v=1"></script>
   <script src="assets/js/focus-scope.js?v=3"></script>
-  <script src="assets/js/search.js?v=6"></script>
-  <script src="assets/js/favorites.js?v=8"></script>
+  <script src="assets/js/search.js?v=7"></script>
+  <script src="assets/js/favorites.js?v=9"></script>
   <script src="assets/js/cart.js?v=6"></script>
   <script>
     const observer = new IntersectionObserver((entries) => {
