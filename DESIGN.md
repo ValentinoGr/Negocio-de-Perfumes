@@ -195,7 +195,7 @@ Una paleta casi monocroma de grafitos y blancos cálidos, con un solo acento met
 
 ## Layout
 
-Basado en la grilla de Bootstrap 5. El catálogo usa dos columnas en teléfono, tres desde 768px y cuatro desde 992px, con separación 3 (g-3). En escritorio, árabes y diseñador suman un sidebar de marcas de 200px, pegajoso y a pantalla completa de alto; en mobile ese sidebar se vuelve una barra horizontal de píldoras bajo el buscador. Decants es una grilla plana sin sidebar.
+Basado en la grilla de Bootstrap 5. El catálogo usa dos columnas en teléfono, tres desde 768px y cuatro desde 992px, con separación 3 (g-3). En escritorio, árabes y diseñador suman un sidebar de marcas de 200px (y cremas y body splash uno de categorías), pegajoso y a pantalla completa de alto; en mobile ese sidebar se vuelve una barra horizontal de píldoras bajo el buscador. Decants es una grilla plana sin sidebar. En el inicio, las cuatro tarjetas de categoría forman una grilla de 2 × 2 desde 768px (una columna en teléfono).
 
 El ritmo vertical es generoso en secciones de página (4–5rem arriba y abajo, recortado a 2–3.5rem en mobile) y más ajustado dentro de tarjetas (0.75–1.5rem). El navbar flota como una pieza separada del borde: margen 0.75rem 1.25rem en escritorio y 0.4–0.6rem en mobile, sobre una cinta de anuncio de 32px. Las bandas oscuras de ancho completo (footer, CTA de información, estadísticas) cortan el fondo niebla.
 
@@ -243,7 +243,7 @@ Los detalles gráficos son finos: separadores de 1px o 50px de ancho, una línea
 ### Inputs / Fields
 - **Buscador de página:** píldora noche de 56px (64px en mobile) con borde dorado al 15%, icono de lupa dorado, texto marfil y placeholder dorado tenue en cursiva. En foco el borde sube al 80% y pulsa un halo dorado. El botón de limpiar aparece solo cuando hay texto.
 - **Campo del popup:** píldora translúcida blanca al 6% con borde blanco al 11%; el botón blanco con texto tinta va incrustado a la derecha.
-- **Búsqueda global (Ctrl+K):** panel oscuro de 16px sobre fondo desenfocado; los resultados llevan una etiqueta por sección en color propio (oro para árabes, azul claro para diseñador, verde menta para decants).
+- **Búsqueda global (Ctrl+K):** panel oscuro de 16px sobre fondo desenfocado; los resultados llevan una etiqueta por sección en color propio (oro para árabes, azul claro para diseñador, verde menta para decants, rosa suave para cremas y body splash).
 
 ### Navigation
 - **Navbar:** píldora grafito de 30px (16px en mobile) con borde inferior de 2px y sombra marcada, logo de 100px. Enlaces gris claro de 0.95rem; el activo en blanco con subrayado gris medio en escritorio. En mobile el fondo se vuelve mármol negro con un pseudo-elemento fijo de 600px para evitar el reescalado en iOS, y el menú se despliega con altura animada. El menú "Productos" es una tarjeta de mármol con borde dorado al 20%; su ítem activo toma texto oro viejo.

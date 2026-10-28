@@ -12,7 +12,7 @@ Compradores de perfumes en Argentina que llegan al sitio de Essenza (tienda de S
 **Decisión abierta:** el cliente principal y su situación de llegada (¿desde Instagram, por recomendación, buscando árabes accesibles, decants, nicho?) no están definidos todavía; el dueño lo dijo explícitamente. No asumir un perfil ni escribir copy o decisiones que dependan de uno hasta que se confirme.
 
 ## Product Purpose
-Mostrar el catálogo de Essenza (perfumes árabes, de diseñador y decants), dejar armar un pedido y pasarlo a WhatsApp con la lista de productos y el total estimado. El éxito es que la persona termine escribiendo por WhatsApp con un pedido concreto. El sitio no cobra ni confirma stock: eso pasa en la conversación.
+Mostrar el catálogo de Essenza (perfumes árabes, de diseñador, decants, y cremas y body splash), dejar armar un pedido y pasarlo a WhatsApp con la lista de productos y el total estimado. El éxito es que la persona termine escribiendo por WhatsApp con un pedido concreto. El sitio no cobra ni confirma stock: eso pasa en la conversación.
 
 ## Positioning
 Lo que el dueño identifica como diferencial:
@@ -28,8 +28,8 @@ Lo que el dueño identifica como diferencial:
 - Hay un popup de bienvenida que capta emails (Brevo) y da el cupón `BIENVENIDO5`, que se menciona por WhatsApp al confirmar el pedido.
 
 ## Capabilities and Constraints
-- Tres catálogos: árabes (394 productos), diseñador (97) y decants (94). Todo producto tiene imagen.
-- Un precio `null` significa "consultar precio"; `sinStock: true` marca sin stock y bloquea agregar al carrito (solo implementado en decants).
+- Cuatro catálogos: árabes (458 productos), diseñador (113), decants (94) y cremas y body splash (13, hoy solo Victoria Secret; cada producto lleva su marca). Los productos nuevos de la última actualización todavía no tienen imagen y muestran un ícono.
+- Un precio `null` significa "consultar precio"; `sinStock: true` marca sin stock y bloquea agregar al carrito (implementado en árabes, diseñador, decants y cremas y body splash, y respetado por la búsqueda y los favoritos).
 - Funciones actuales: carrito, favoritos, búsqueda global (Ctrl+K), buscador y filtro de precio por catálogo, modal de producto con botón de WhatsApp.
 - Sin checkout ni pago online. **Plan declarado:** mantener WhatsApp por ahora y sumar pago online (Mercado Pago u otro) más adelante; no hay fecha ni proveedor decididos.
 - Sitio estático (HTML, JS vanilla, SCSS, Bootstrap 5), sin build ni backend. Cualquier cambio común hay que replicarlo en las 6 páginas más la 404.
