@@ -16,6 +16,7 @@
       <div class="pmodal__info">
         <p class="pmodal__marca"></p>
         <h3 class="pmodal__nombre"></h3>
+        <p class="pmodal__stock" hidden>Stock inmediato</p>
         <p class="pmodal__precio"></p>
         <button class="pmodal__btn-agregar btn-agregar" data-nombre="" data-marca="" data-precio="">
           <i class="bi bi-bag-plus"></i>
@@ -36,6 +37,7 @@
   const phEl      = modal.querySelector('.pmodal__img-placeholder');
   const marcaEl   = modal.querySelector('.pmodal__marca');
   const nombreEl  = modal.querySelector('.pmodal__nombre');
+  const stockEl   = modal.querySelector('.pmodal__stock');
   const precioEl  = modal.querySelector('.pmodal__precio');
   const agregarBtn= modal.querySelector('.pmodal__btn-agregar');
   const waBtn     = modal.querySelector('.pmodal__btn-wa');
@@ -46,11 +48,13 @@
     const precio   = data.precio   || '';
     const imagen   = data.imagen   || '';
     const sinStock = data.sinStock === '1';
+    const stockInmediato = data.stockInmediato === '1' && !sinStock;
 
     modal.setAttribute('aria-label', nombre || 'Detalle del producto');
     marcaEl.textContent = marca;
     marcaEl.hidden = !marca;
     nombreEl.textContent = nombre;
+    stockEl.hidden = !stockInmediato;
 
     if (sinStock) {
       precioEl.textContent = 'Sin stock';
@@ -82,7 +86,7 @@
 
     const precioTexto = sinStock ? 'Sin stock' : (precio || 'Consultar precio');
     const marcaTexto  = marca ? `${marca} — ` : '';
-    const msg = encodeURIComponent(`Hola! Me interesa este perfume:\n\n${marcaTexto}${nombre}\nPrecio: ${precioTexto}\n\n¿Podrían confirmarme disponibilidad?`);
+    const msg = encodeURIComponent(`Hola! Me interesa este perfume:\n\n${marcaTexto}${nombre}\nPrecio: ${precioTexto}${stockInmediato ? '\nStock inmediato' : ''}\n\n¿Podrían confirmarme disponibilidad?`);
     waBtn.href = `https://wa.me/543491411302?text=${msg}`;
 
     const scrollbarW = window.innerWidth - document.documentElement.clientWidth;
@@ -119,6 +123,7 @@
       precio:   card.dataset.precio,
       imagen:   card.dataset.imagen,
       sinStock: card.dataset.sinStock,
+      stockInmediato: card.dataset.stockInmediato,
     });
   }
 

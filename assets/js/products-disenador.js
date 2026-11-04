@@ -120,11 +120,11 @@ const catalogoDisenador = {
     productos: [
       { nombre: "ACQUA DI GIOIA EDP 100 ML", precio: "$265,400", imagen: "AQUA DI GIOIA EDP 100 ml - Armani.webp" },
       { nombre: "ACQUA DI GIO EDP 125 ML", precio: "$295,100", imagen: "ACQUA DI GIO EDP 125 ML - GIORGI ARMANI.webp" },
-      { nombre: "ACQUA DI GIO PARFUM 100 ML", precio: "$352,200", imagen: "ACQUA DI GIO PARFUM 100 ml - GIORGIO ARMANI.webp" },
+      { nombre: "ACQUA DI GIO PARFUM 100 ML", precio: "$352,200", stockInmediato: true, imagen: "ACQUA DI GIO PARFUM 100 ml - GIORGIO ARMANI.webp" },
       { nombre: "ACQUA DI GIO PROFONDO EDP 100 ML", precio: "$295,100", imagen: "ACQUA DI GIO PROFONDO EDP 100 ml - GIORGIO ARMANI.webp" },
       { nombre: "STRONGER WITH YOU INTENSELY EDP 100 ML", precio: "$287,700", imagen: "STRONGER WITH YOU INTENSELY EDP 100 ml - GIORGIO ARMANI.webp" },
       { nombre: "STRONGER WITH YOU INTENSELY EDP 150 ML", precio: "$372,000", imagen: "STRONGER WITH YOU INTENSELY EDP 150 ml - GIORGIO ARMANI.webp" },
-      { nombre: "STRONGER WITH YOU EDT 100 ML", precio: "$265,400", imagen: "STRONGER WITH YOU EDT 100 ml - GIORIGIO ARMANI.webp" },
+      { nombre: "STRONGER WITH YOU EDT 100 ML", precio: "$265,400", stockInmediato: true, imagen: "STRONGER WITH YOU EDT 100 ml - GIORIGIO ARMANI.webp" },
     ]
   },
   ysl: {
@@ -149,7 +149,7 @@ const catalogoDisenador = {
       { nombre: "SAUVAGE EDT 100 ML", precio: "$277,800", imagen: "SAUVAGE EDT 1OO ml - DIOR.webp" },
       { nombre: "SAUVAGE ELIXIR PARFUM 100 ML", precio: "$550,600", imagen: "SAUVAGE ELIXIR PARFUM 100 ml- DIOR.webp" },
       { nombre: "MISS DIOR EDP 100 ML", precio: "$332,300", imagen: "MISS DIOR EDP 100 ml - DIOR.webp" },
-      { nombre: "MISS DIOR PARFUM 80 ML", precio: "$342,200" },
+      { nombre: "MISS DIOR PARFUM 80 ML", precio: "$342,200", stockInmediato: true },
     ]
   },
   givenchy: {
@@ -191,7 +191,7 @@ const catalogoDisenador = {
       { nombre: "UOMO EDT 100 ML", precio: "$248,000", imagen: "VALENTINO UOMO EDT 100 ML - VALENTINO.webp" },
       { nombre: "UOMO BORN IN ROMA CORAL FANTASY EDT 100 ML", precio: "$337,300", imagen: "UOMO BORN IN ROMA CORAL FANTASY EDT 100 ML - VALENTINO.webp" },
       { nombre: "DONNA BORN IN ROMA EDP 100 ML", precio: "$359,600", imagen: "DONNA BORN IN ROMA FEM EDP 100 ml - VALENTINO.webp" },
-      { nombre: "UOMO BORN IN ROMA INTENSE EDP 100 ML", precio: "$401,800", imagen: "UOMO BORN IN ROMA INTENSE EDP 100 ml - VALENTINO.webp" },
+      { nombre: "UOMO BORN IN ROMA INTENSE EDP 100 ML", precio: "$401,800", stockInmediato: true, imagen: "UOMO BORN IN ROMA INTENSE EDP 100 ml - VALENTINO.webp" },
     ]
   },
   viktorrolf: {
@@ -200,7 +200,7 @@ const catalogoDisenador = {
       { nombre: "SPICEBOMB EXTREME EDP 90 ML", precio: "$245,500", imagen: "SPICEBOM EXTREME EDP 90 ML.webp" },
       { nombre: "SPICEBOMB INFRARED EDT 90 ML", precio: "$255,400", imagen: "SPICEBOMB INFRARED EDT 90 ML.webp" },
       { nombre: "SPICEBOMB DARK LEATHER EDP", precio: null, imagen: "SPICEBOMB DARK LEATHER EDP.webp" },
-      { nombre: "SPICEBOMB EXTREME KIT", precio: null },
+      { nombre: "SPICEBOMB EXTREME KIT", precio: "$253,000", stockInmediato: true },
     ]
   },
   azzaro: {
@@ -230,6 +230,7 @@ const catalogoDisenador = {
     productos: [
       { nombre: "NITRO RED POUR HOMME EDP 100 ML", precio: "$141,900", imagen: "NITRO RED POUR HOMME EDP 100 ML.webp" },
       { nombre: "NITRO WHITE EDP 100 ML", precio: "$126,700", imagen: "NITRO WHITE EDP 100 ML.webp" },
+      { nombre: "BOROUJ MYSTERIOUS EDP 85 ML", precio: "$143,800", stockInmediato: true },
     ]
   },
 };

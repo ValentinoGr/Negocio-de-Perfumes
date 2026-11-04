@@ -2709,6 +2709,96 @@ html {
   background-color: rgba(201,160,106,0.1);
 }
 
+/* ── Stock inmediato: etiqueta en la foto + interruptor del filtro ── */
+.producto-card__etiqueta {
+  position: absolute;
+  left: 0.5rem;
+  bottom: 0.5rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem 0.28rem 0.55rem;
+  font-family: 'Oswald', sans-serif;
+  font-size: var(--t-etiqueta);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--oro);
+  background: rgba(14,14,14,0.82);
+  border: 1px solid rgba(201,160,106,0.5);
+  border-radius: 100px;
+  pointer-events: none;
+}
+.producto-card__etiqueta::before {
+  content: '◆';
+  font-size: 0.55rem;
+}
+.stock-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  height: 56px;
+  padding: 0 1.4rem;
+  background: #131313;
+  border: 1px solid rgba(201,160,106,0.15);
+  border-radius: 100px;
+  box-shadow: 0 4px 28px rgba(0,0,0,0.14);
+  color: rgba(255,255,255,0.65);
+  font-size: 0.76rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease, box-shadow 0.2s ease, border-color 0.3s ease;
+}
+.stock-toggle::before {
+  content: '◆';
+  font-size: 0.55rem;
+  color: rgba(201,160,106,0.55);
+  transition: color 0.2s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .stock-toggle:hover:not(.active) {
+    color: rgba(201,160,106,0.75);
+    border-color: rgba(201,160,106,0.38);
+    box-shadow: inset 0 0 0 100px rgba(201,160,106,0.05), 0 4px 28px rgba(0,0,0,0.14);
+  }
+}
+.stock-toggle.active {
+  color: var(--oro);
+  border-color: rgba(201,160,106,0.5);
+  box-shadow: inset 0 0 0 100px rgba(201,160,106,0.1), 0 4px 28px rgba(0,0,0,0.14);
+}
+.stock-toggle.active::before {
+  color: var(--oro);
+}
+.stock-toggle:focus-visible {
+  outline: 2px solid var(--oro);
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .stock-toggle {
+    width: 100%;
+    height: auto;
+    min-height: 44px;
+    padding: 0.85rem 0.6rem;
+    font-size: var(--t-etiqueta);
+  }
+}
+.gsearch__item-stock {
+  color: var(--oro);
+  font-size: var(--t-etiqueta);
+  letter-spacing: 0.04em;
+  margin-left: 0.4rem;
+}
+.gsearch__item-stock::before {
+  content: '◆ ';
+  font-size: 0.55rem;
+}
+
 /* ── Modal de producto ── */
 .pmodal {
   position: fixed;
@@ -2825,6 +2915,30 @@ html {
   color: #f0f0f0;
   margin: 0.1rem 0 0;
   line-height: 1.2;
+}
+.pmodal__stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  margin: 0.45rem 0 0;
+  padding: 0.28rem 0.65rem 0.28rem 0.55rem;
+  font-family: 'Oswald', sans-serif;
+  font-size: var(--t-etiqueta);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--oro);
+  border: 1px solid rgba(201,160,106,0.5);
+  border-radius: 100px;
+}
+.pmodal__stock[hidden] {
+  display: none;
+}
+.pmodal__stock::before {
+  content: '◆';
+  font-size: 0.55rem;
 }
 .pmodal__precio {
   font-size: 1.1rem;
@@ -3588,7 +3702,7 @@ body:has(.pmodal--visible, .gsearch--visible, .nl-popup.nl-show) .back-to-top {
    El hover solo actúa con mouse; en pantallas táctiles el toque tiene su propio estado (propiedad scale: no pisa los transform). */
 :is(.btn-agregar, .btn-fav, .cart-btn, .fav-btn, .search-btn, .cart-checkout-btn, .fav-item__agregar, .pmodal__btn-wa,
     .nl-btn, .nl-cupon__btn, .whatsapp-float, .navbar-toggler, .footer__social-link, .catalogo-nav__item,
-    .precio-filter__btn, .cart-drawer__cerrar, .fav-drawer__cerrar, .pmodal__cerrar, .gsearch__cerrar,
+    .precio-filter__btn, .stock-toggle, .cart-drawer__cerrar, .fav-drawer__cerrar, .pmodal__cerrar, .gsearch__cerrar,
     .nl-cerrar, .cart-item__remove, .fav-item__remove, .buscador__limpiar, .not-found__btn, .info-cta__btn):not(:disabled):active {
   scale: 0.94;
 }

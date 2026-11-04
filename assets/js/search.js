@@ -38,21 +38,21 @@
     if (window.SEARCH_ARABES) {
       Object.values(window.SEARCH_ARABES).forEach(marca => {
         (marca.productos || []).forEach(p => {
-          index.push({ nombre: p.nombre, marca: marca.nombre, precio: p.precio || null, sinStock: !!p.sinStock, imagen: p.imagen || null, seccion: 'arabes', label: 'Árabes' });
+          index.push({ nombre: p.nombre, marca: marca.nombre, precio: p.precio || null, sinStock: !!p.sinStock, stockInmediato: !!p.stockInmediato, imagen: p.imagen || null, seccion: 'arabes', label: 'Árabes' });
         });
       });
     }
     if (window.SEARCH_DISENADOR) {
       Object.values(window.SEARCH_DISENADOR).forEach(marca => {
         (marca.productos || []).forEach(p => {
-          index.push({ nombre: p.nombre, marca: marca.nombre, precio: p.precio || null, sinStock: !!p.sinStock, imagen: p.imagen || null, seccion: 'disenador', label: 'Diseñador' });
+          index.push({ nombre: p.nombre, marca: marca.nombre, precio: p.precio || null, sinStock: !!p.sinStock, stockInmediato: !!p.stockInmediato, imagen: p.imagen || null, seccion: 'disenador', label: 'Diseñador' });
         });
       });
     }
     if (window.SEARCH_CREMAS) {
       Object.values(window.SEARCH_CREMAS).forEach(seccion => {
         (seccion.productos || []).forEach(p => {
-          index.push({ nombre: p.nombre, marca: p.marca || '', precio: p.precio || null, sinStock: !!p.sinStock, imagen: p.imagen || null, seccion: 'cremas', pagina: 'cremas-y-body-splash', label: 'Cremas y Splash' });
+          index.push({ nombre: p.nombre, marca: p.marca || '', precio: p.precio || null, sinStock: !!p.sinStock, stockInmediato: !!p.stockInmediato, imagen: p.imagen || null, seccion: 'cremas', pagina: 'cremas-y-body-splash', label: 'Cremas y Splash' });
         });
       });
     }
@@ -85,7 +85,7 @@
       const precioHtml = p.sinStock
         ? `<span class="gsearch__item-precio gsearch__item-precio--consultar">Sin stock</span>`
         : p.precio
-          ? `<span class="gsearch__item-precio">${esc(p.precio)}</span>`
+          ? `<span class="gsearch__item-precio">${esc(p.precio)}${p.stockInmediato ? '<span class="gsearch__item-stock">Stock inmediato</span>' : ''}</span>`
           : `<span class="gsearch__item-precio gsearch__item-precio--consultar">A consultar</span>`;
       return `
         <a class="gsearch__item" href="${pageBase}${p.pagina || p.seccion}.html#${encodeURIComponent(p.nombre)}">
