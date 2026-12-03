@@ -28,7 +28,7 @@ Lo que el dueño identifica como diferencial:
 - Hay un popup de bienvenida que capta emails (Brevo) y da el cupón `BIENVENIDO5`, que se menciona por WhatsApp al confirmar el pedido.
 
 ## Capabilities and Constraints
-- Cuatro catálogos: árabes (478 productos), diseñador (114), decants (94) y cremas y body splash (15, hoy solo Victoria Secret; cada producto lleva su marca). Los productos nuevos de la última actualización todavía no tienen imagen y muestran un ícono.
+- Cuatro catálogos: árabes (481 productos), diseñador (114), decants (94) y cremas y body splash (15, hoy solo Victoria Secret; cada producto lleva su marca). Los productos nuevos de la última actualización todavía no tienen imagen y muestran un ícono.
 - Un precio `null` significa "consultar precio"; `sinStock: true` marca sin stock y bloquea agregar al carrito (implementado en árabes, diseñador, decants y cremas y body splash, y respetado por la búsqueda y los favoritos).
 - `stockInmediato: true` marca lo que el local tiene en mano (lista "Stock inmediato" del proveedor): etiqueta dorada sobre la foto, interruptor "Stock inmediato" en el filtro de árabes, diseñador y cremas, y aviso en la búsqueda global. Donde las dos listas difieren se usa el precio más caro.
 - Funciones actuales: carrito, favoritos, búsqueda global (Ctrl+K), buscador y filtro de precio por catálogo, modal de producto con botón de WhatsApp.
